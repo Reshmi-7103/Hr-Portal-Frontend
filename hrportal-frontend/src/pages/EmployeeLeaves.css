@@ -1,0 +1,789 @@
+
+.employee-leaves-page {
+  width: 100%;
+  color: #243247;
+  animation: employeeLeaveFadeIn 0.3s ease;
+}
+
+@keyframes employeeLeaveFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.employee-leaves-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.employee-leaves-heading h3 {
+  margin: 7px 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #172b4d;
+}
+
+.employee-leaves-heading p {
+  margin: 0;
+  color: #778399;
+  font-size: 14px;
+}
+
+.employee-leave-eyebrow {
+  color: #3976d8;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.employee-leave-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #dce5f1;
+  border-radius: 8px;
+  background: #fff;
+  color: #3976d8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.employee-leave-refresh:hover {
+  background: #f1f6ff;
+  border-color: #a9c5f1;
+}
+
+.employee-leave-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.employee-leave-balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 20px;
+}
+
+.employee-leave-balance-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 55, 90, 0.035);
+}
+
+.employee-leave-balance-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #53627a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.employee-leave-type-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.employee-leave-type-icon.casual_leave {
+  color: #3976d8;
+  background: #eaf2ff;
+}
+
+.employee-leave-type-icon.sick_leave {
+  color: #169b82;
+  background: #e5f7f2;
+}
+
+.employee-leave-type-icon.earned_leave {
+  color: #a66bda;
+  background: #f3eaff;
+}
+
+.employee-leave-balance-number {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 20px 0 15px;
+}
+
+.employee-leave-balance-number strong {
+  color: #172b4d;
+  font-size: 29px;
+  font-weight: 750;
+}
+
+.employee-leave-balance-number span {
+  color: #8995a8;
+  font-size: 12px;
+}
+
+.employee-leave-balance-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: #edf1f7;
+  border-radius: 10px;
+}
+
+.employee-leave-balance-progress div {
+  height: 100%;
+  background: #4b83dc;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.employee-leave-balance-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  color: #8995a8;
+  font-size: 11px;
+}
+
+.employee-leave-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.employee-leave-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 11px;
+}
+
+.employee-leave-summary-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.employee-leave-summary-icon.blue {
+  color: #3976d8;
+  background: #eaf2ff;
+}
+
+.employee-leave-summary-icon.orange {
+  color: #d78a32;
+  background: #fff3e4;
+}
+
+.employee-leave-summary-icon.green {
+  color: #169b82;
+  background: #e5f7f2;
+}
+
+.employee-leave-summary-card div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.employee-leave-summary-card span {
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.employee-leave-summary-card strong {
+  color: #243b5a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.employee-leave-form-card,
+.employee-leave-requests-card {
+  padding: 23px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 55, 90, 0.035);
+}
+
+.employee-leave-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.employee-leave-section-heading h3 {
+  margin: 0 0 6px;
+  color: #243b5a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.employee-leave-section-heading p {
+  margin: 0;
+  color: #8995a8;
+  font-size: 12px;
+}
+
+.employee-leave-form-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3976d8;
+  background: #eaf2ff;
+  border-radius: 10px;
+}
+
+.employee-leave-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.employee-leave-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.employee-leave-field label {
+  color: #47566e;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.employee-leave-field input,
+.employee-leave-field select,
+.employee-leave-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #34445e;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.employee-leave-field input:focus,
+.employee-leave-field select:focus,
+.employee-leave-field textarea:focus {
+  border-color: #5b8fe0;
+  box-shadow: 0 0 0 3px rgba(66, 126, 219, 0.1);
+}
+
+.employee-leave-field textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.employee-leave-reason-field {
+  grid-column: 1 / -1;
+}
+
+.employee-leave-character-count {
+  align-self: flex-end;
+  color: #929daf;
+  font-size: 11px;
+}
+
+.employee-leave-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 21px;
+  margin-top: 22px;
+  border-top: 1px solid #edf0f5;
+}
+
+.employee-leave-form-footer p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #8995a8;
+  font-size: 12px;
+}
+
+.employee-leave-form-footer p svg {
+  flex-shrink: 0;
+  color: #d59a42;
+}
+
+.employee-leave-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 8px;
+  background: #3976d8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.employee-leave-submit:hover {
+  background: #2864c1;
+  transform: translateY(-1px);
+}
+
+.employee-leave-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.employee-leave-record-count {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #edf4ff;
+  color: #3976d8;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.employee-leave-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employee-leave-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.employee-leave-table th {
+  padding: 13px 12px;
+  background: #f7f9fc;
+  color: #748198;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.employee-leave-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  color: #53627a;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.employee-leave-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.employee-leave-table td strong {
+  display: block;
+  color: #34445e;
+  font-size: 12px;
+}
+
+.employee-leave-reason {
+  display: block;
+  max-width: 180px;
+  margin-top: 5px;
+  overflow: hidden;
+  color: #8995a8;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.employee-leave-date-separator {
+  display: block;
+  margin: 3px 0;
+  color: #9aa5b5;
+  font-size: 10px;
+}
+
+.employee-leave-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.employee-leave-status.approved {
+  color: #13866f;
+  background: #e6f7f1;
+}
+
+.employee-leave-status.pending {
+  color: #bd842e;
+  background: #fff4df;
+}
+
+.employee-leave-status.rejected {
+  color: #d04d57;
+  background: #fff0f0;
+}
+
+.employee-leave-status.cancelled {
+  color: #737f91;
+  background: #edf0f4;
+}
+
+.employee-leave-cancel-button {
+  padding: 7px 11px;
+  border: 1px solid #f1c6c8;
+  border-radius: 6px;
+  background: #fff;
+  color: #d04d57;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.employee-leave-cancel-button:hover {
+  background: #fff0f0;
+}
+
+.employee-leave-no-action {
+  color: #a0aabb;
+}
+
+.employee-leave-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 15px;
+  text-align: center;
+  color: #9aa6b7;
+}
+
+.employee-leave-empty svg {
+  margin-bottom: 13px;
+  color: #9bb8e5;
+}
+
+.employee-leave-empty strong {
+  color: #53627a;
+  font-size: 14px;
+}
+
+.employee-leave-empty p {
+  margin: 7px 0 0;
+  font-size: 12px;
+}
+
+.employee-leave-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.employee-leave-quick-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  background: #fff;
+  color: #3976d8;
+}
+
+.employee-leave-quick-stats span {
+  color: #748198;
+  font-size: 12px;
+}
+
+.employee-leave-quick-stats strong {
+  margin-left: auto;
+  color: #243b5a;
+  font-size: 17px;
+}
+
+.employee-leave-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.employee-leave-alert.error {
+  border: 1px solid #f1cdcf;
+  background: #fff4f4;
+  color: #c84e58;
+}
+
+.employee-leave-alert span {
+  flex: 1;
+}
+
+.employee-leave-alert button {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.employee-leave-loading {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #748198;
+  font-size: 13px;
+}
+
+.employee-leave-spin {
+  animation: employeeLeaveSpin 1s linear infinite;
+  color: #3976d8;
+}
+
+@keyframes employeeLeaveSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.employee-leave-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 34, 55, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.employee-leave-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 18px 60px rgba(20, 34, 55, 0.2);
+  text-align: center;
+  animation: employeeLeaveModalIn 0.2s ease;
+}
+
+@keyframes employeeLeaveModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.employee-leave-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+}
+
+.employee-leave-modal-icon.warning {
+  color: #d18b32;
+  background: #fff4df;
+}
+
+.employee-leave-modal-icon.success {
+  color: #159b7b;
+  background: #e6f7f1;
+}
+
+.employee-leave-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #8793a5;
+  cursor: pointer;
+}
+
+.employee-leave-modal-close:hover {
+  background: #f2f5f9;
+}
+
+.employee-leave-modal h3 {
+  margin: 0 0 10px;
+  color: #243b5a;
+  font-size: 19px;
+}
+
+.employee-leave-modal > p {
+  margin: 0;
+  color: #78859a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.employee-leave-modal > p strong {
+  color: #43536d;
+}
+
+.employee-leave-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 25px;
+}
+
+.employee-leave-modal-actions button {
+  min-width: 115px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.employee-leave-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.employee-leave-modal-secondary {
+  border: 1px solid #dce4ef;
+  background: #fff;
+  color: #53627a;
+}
+
+.employee-leave-modal-secondary:hover {
+  background: #f5f7fa;
+}
+
+.employee-leave-modal-danger {
+  border: 1px solid #d84f59;
+  background: #d84f59;
+  color: #fff;
+}
+
+.employee-leave-modal-danger:hover {
+  background: #bd3d47;
+}
+
+.employee-leave-modal-primary {
+  border: 1px solid #3976d8;
+  background: #3976d8;
+  color: #fff;
+}
+
+.employee-leave-modal-primary:hover {
+  background: #2864c1;
+}
+
+@media (max-width: 1000px) {
+  .employee-leave-balance-grid,
+  .employee-leave-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .employee-leaves-heading {
+    align-items: flex-start;
+  }
+
+  .employee-leaves-heading h3 {
+    font-size: 21px;
+  }
+
+  .employee-leave-balance-grid,
+  .employee-leave-summary-grid,
+  .employee-leave-quick-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-leave-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-leave-reason-field {
+    grid-column: auto;
+  }
+
+  .employee-leave-form-card,
+  .employee-leave-requests-card {
+    padding: 16px;
+  }
+
+  .employee-leave-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .employee-leave-submit {
+    width: 100%;
+  }
+
+  .employee-leave-modal {
+    padding: 25px 19px;
+  }
+
+  .employee-leave-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .employee-leave-modal-actions button {
+    width: 100%;
+  }
+}
