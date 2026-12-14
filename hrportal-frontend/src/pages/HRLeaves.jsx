@@ -134,7 +134,7 @@ function HRLeaves() {
 
       setPageError("");
 
-      const response = await api.get("/hr/leaves/");
+      const response = await api.get("/hr/leaves");
       const list = getArray(response.data);
 
       setRequests(list);
