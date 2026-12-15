@@ -152,10 +152,23 @@ function EmployeeAttendance() {
 
       navigator.geolocation.getCurrentPosition(
         (position) => {
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+          const accuracy = position.coords.accuracy;
+
+          // Diagnostic details: check these values in Edge DevTools Console (F12).
+          console.log("GPS Latitude:", latitude);
+          console.log("GPS Longitude:", longitude);
+          console.log("GPS Accuracy:", accuracy, "metres");
+
+          setLocationMessage(
+            `GPS accuracy: ${Math.round(accuracy)} metres. Verifying office location...`
+          );
+
           resolve({
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            locationAccuracy: position.coords.accuracy,
+            latitude,
+            longitude,
+            locationAccuracy: accuracy,
           });
         },
         (error) => {
@@ -177,7 +190,7 @@ function EmployeeAttendance() {
         },
         {
           enableHighAccuracy: true,
-          timeout: 20000,
+          timeout: 30000,
           maximumAge: 0,
         }
       );
