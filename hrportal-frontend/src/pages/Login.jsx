@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -10,6 +11,7 @@ import {
   BriefcaseBusiness,
   CalendarCheck,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 
 import api from "../services/api";
@@ -46,6 +48,13 @@ function Login() {
     CANDIDATE: "/register/candidate",
   };
 
+  const roleDescriptions = {
+    SUPER_ADMIN: "Access the administration portal.",
+    HR: "Manage employees and company operations.",
+    EMPLOYEE: "Access your employee workspace.",
+    CANDIDATE: "Explore jobs and track your applications.",
+  };
+
   const handleLogin = async (event) => {
     event.preventDefault();
     setError("");
@@ -68,7 +77,9 @@ function Login() {
       const loggedInRole = (data.role || role).toUpperCase();
 
       if (!token) {
-        setError("Login response did not contain an authentication token.");
+        setError(
+          "Login response did not contain an authentication token."
+        );
         return;
       }
 
@@ -105,96 +116,134 @@ function Login() {
     }
   };
 
-  const getRoleDescription = () => {
-    const descriptions = {
-      SUPER_ADMIN: "Access the administration portal.",
-      HR: "Manage employees and company operations.",
-      EMPLOYEE: "Access your employee workspace.",
-      CANDIDATE: "Explore jobs and track your applications.",
-    };
-
-    return descriptions[role];
-  };
-
   return (
-    <div className="login-page">
+    <main className="login-page">
+      <div className="login-background-shape login-shape-one"></div>
+      <div className="login-background-shape login-shape-two"></div>
+
       <div className="login-container">
 
-        {/* Left branding section */}
+        {/* LEFT BRANDING PANEL */}
         <section className="login-brand-panel">
           <div className="brand-content">
-            <div className="brand-logo">
-              <Users size={27} />
-            </div>
 
-            <h1>HR Portal</h1>
-
-            <p className="brand-tagline">
-              A smarter way to manage people, work and opportunities.
-            </p>
-
-            <div className="brand-features">
-              <div className="brand-feature">
-                <ShieldCheck size={20} />
-                <span>Secure role-based access</span>
+            <Link to="/login" className="brand-logo-area">
+              <div className="brand-logo">
+                <Users size={27} strokeWidth={2.2} />
               </div>
 
-              <div className="brand-feature">
-                <BriefcaseBusiness size={20} />
-                <span>One platform for your workplace</span>
-              </div>
+              <span className="brand-name">HR Portal</span>
+            </Link>
 
-              <div className="brand-feature">
-                <CalendarCheck size={20} />
-                <span>Simplified work management</span>
+            <div className="brand-main-content">
+              <span className="brand-welcome-label">
+                <Sparkles size={15} />
+                YOUR WORKPLACE, SIMPLIFIED
+              </span>
+
+              <h1>
+                Everything your
+                <br />
+                workplace needs.
+              </h1>
+
+              <p className="brand-tagline">
+                A smarter way to manage people, work and opportunities.
+                Bring your entire workplace together in one connected
+                platform.
+              </p>
+
+              <div className="brand-features">
+                <div className="brand-feature">
+                  <div className="brand-feature-icon">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <div>
+                    <strong>Secure access</strong>
+                    <span>Role-based account protection</span>
+                  </div>
+                </div>
+
+                <div className="brand-feature">
+                  <div className="brand-feature-icon">
+                    <BriefcaseBusiness size={20} />
+                  </div>
+                  <div>
+                    <strong>Workplace management</strong>
+                    <span>Everything organized in one place</span>
+                  </div>
+                </div>
+
+                <div className="brand-feature">
+                  <div className="brand-feature-icon">
+                    <CalendarCheck size={20} />
+                  </div>
+                  <div>
+                    <strong>Simplified operations</strong>
+                    <span>Manage everyday work effortlessly</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="brand-footer">
-            Your workplace, connected.
+            <span>© {new Date().getFullYear()} HR Portal</span>
+            <span>People. Productivity. Progress.</span>
           </div>
         </section>
 
-        {/* Right login form */}
+        {/* RIGHT LOGIN PANEL */}
         <section className="login-form-panel">
           <div className="login-form-wrapper">
 
             <div className="login-heading">
               <span className="login-eyebrow">WELCOME BACK</span>
+
               <h2>Sign in to your account</h2>
-              <p>Enter your credentials to continue to HR Portal.</p>
+
+              <p>
+                Enter your details below to access your workspace.
+              </p>
             </div>
 
             <form onSubmit={handleLogin}>
 
+              {/* ROLE SELECTION */}
               <div className="form-group">
-                <label htmlFor="login-role">Sign in as</label>
+                <label htmlFor="login-role">
+                  Account type
+                </label>
 
-                <select
-                  id="login-role"
-                  value={role}
-                  onChange={(event) => {
-                    setRole(event.target.value);
-                    setError("");
-                  }}
-                >
-                  <option value="SUPER_ADMIN">Super Admin</option>
-                  <option value="HR">HR</option>
-                  <option value="EMPLOYEE">Employee</option>
-                  <option value="CANDIDATE">Candidate</option>
-                </select>
+                <div className="role-select-wrapper">
+                  <select
+                    id="login-role"
+                    value={role}
+                    onChange={(event) => {
+                      setRole(event.target.value);
+                      setError("");
+                    }}
+                  >
+                    <option value="SUPER_ADMIN">Super Admin</option>
+                    <option value="HR">HR</option>
+                    <option value="EMPLOYEE">Employee</option>
+                    <option value="CANDIDATE">Candidate</option>
+                  </select>
+                </div>
 
                 <span className="field-hint">
-                  {getRoleDescription()}
+                  {roleDescriptions[role]}
                 </span>
               </div>
 
+              {/* EMAIL */}
               <div className="form-group">
-                <label htmlFor="login-email">Email address</label>
+                <label htmlFor="login-email">
+                  Email address
+                </label>
 
                 <div className="input-wrapper">
-                  <Mail size={19} />
+                  <Mail size={19} className="input-icon" />
 
                   <input
                     id="login-email"
@@ -208,9 +257,12 @@ function Login() {
                 </div>
               </div>
 
+              {/* PASSWORD */}
               <div className="form-group">
                 <div className="password-label-row">
-                  <label htmlFor="login-password">Password</label>
+                  <label htmlFor="login-password">
+                    Password
+                  </label>
 
                   <Link to="/forgot-password">
                     Forgot password?
@@ -218,7 +270,7 @@ function Login() {
                 </div>
 
                 <div className="input-wrapper">
-                  <LockKeyhole size={19} />
+                  <LockKeyhole size={19} className="input-icon" />
 
                   <input
                     id="login-password"
@@ -247,22 +299,29 @@ function Login() {
                 </div>
               </div>
 
+              {/* ERROR MESSAGE */}
               {error && (
                 <div className="login-error" role="alert">
-                  {error}
+                  <span className="login-error-indicator">!</span>
+                  <span>{error}</span>
                 </div>
               )}
 
+              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
                 className="login-submit-button"
                 disabled={loading}
               >
-                {loading ? "Signing in..." : "Sign In"}
+                <span>
+                  {loading ? "Signing in..." : "Sign In"}
+                </span>
+
                 {!loading && <ArrowRight size={19} />}
               </button>
             </form>
 
+            {/* REGISTRATION LINK */}
             {role !== "SUPER_ADMIN" && (
               <div className="login-register-link">
                 Don't have an account?{" "}
@@ -273,12 +332,16 @@ function Login() {
             )}
 
             <div className="login-bottom-note">
-              Secure access to your HR Portal account.
+              <ShieldCheck size={16} />
+              <span>
+                Your information is protected with secure access.
+              </span>
             </div>
+
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 }
 
